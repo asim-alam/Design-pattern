@@ -2,11 +2,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Central orchestration driver. It wires together all four patterns:
+ * Central orchestration driver. It wires together the three creational patterns:
  *   A) Factory Method   - pick the exam FORMAT
  *   B) Abstract Factory - build question FAMILIES (data + renderer + evaluator)
  *   C) Builder          - assemble the exam CONFIGURATION fluently
- *   D) Injected Source   - decide WHERE questions come from (Bank vs Faker)
  *
  * To prove the Open/Closed Principle, you can change just the two "strategy"
  * lines below (examFactory and source) and nothing else needs editing.
@@ -20,9 +19,9 @@ public class Main {
 
         // 1) FACTORY METHOD: choose the foundational exam format.
         ExamFactory examFactory = new MidtermExamFactory();   // <- swap freely
-        Exam exam = examFactory.createExam();
+        Exam exam = examFactory.provisionExam();
 
-        // 2) DEPENDENCY INJECTION: choose the question sourcing strategy.
+        // 2) Choose the question sourcing option used by the factories.
         QuestionSource source = new BankQuestionSource();     // or new FakerQuestionSource()
 
         // 3) ABSTRACT FACTORIES: built by feeding them the selected source.
@@ -109,8 +108,11 @@ public class Main {
         System.out.println(LINE);
     }
 
-    /** Tick for on, cross for off - matches the brief's mock dashboard. */
+    /**
+     * On/off marker for the dashboard. Uses plain ASCII checkboxes so the
+     * output renders identically on every console (no UTF-8 / chcp needed).
+     */
     private static String flag(boolean on) {
-        return on ? "✓" : "✗";   // ✓ / ✗
+        return on ? "[x]" : "[ ]";   // enabled / disabled
     }
 }

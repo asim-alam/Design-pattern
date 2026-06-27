@@ -3,7 +3,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * PART D - "Question Bank Mode".
+ * Supporting source option - "Question Bank Mode".
  *
  * Selects predefined questions out of a {@link QuestionBank}. We walk through
  * each type's list in order (round-robin) so repeated calls hand back different

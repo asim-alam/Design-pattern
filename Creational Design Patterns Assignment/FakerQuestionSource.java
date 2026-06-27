@@ -1,10 +1,9 @@
 /**
- * PART D - "Auto / Faker Mode".
+ * Supporting source option - "Auto / Faker Mode".
  *
  * Generates simulated academic content dynamically instead of reading from a
  * bank. Because it implements the same {@link QuestionSource} interface, the
- * factories cannot tell the difference - that is the whole point of injecting
- * the source: the question ORIGIN is interchangeable.
+ * factories can use either source without changing their creation logic.
  */
 public class FakerQuestionSource implements QuestionSource {
 

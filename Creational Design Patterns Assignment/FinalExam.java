@@ -16,7 +16,7 @@ public class FinalExam implements Exam {
 class FinalExamFactory extends ExamFactory {
 
     @Override
-    public Exam createExam() {
+    protected Exam createExam() {
         return new FinalExam();
     }
 }

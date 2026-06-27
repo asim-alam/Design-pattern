@@ -1,10 +1,9 @@
 /**
- * PART D - Question Sourcing (Inversion of Control / Strategy).
+ * Supporting component - Question Sourcing.
  *
  * Concrete question factories depend on THIS interface, not on a concrete
  * source. We can therefore swap "where questions come from" (a curated bank vs
- * a synthetic faker) without touching any factory - the source is injected
- * through the factory's constructor.
+ * a synthetic faker) without touching any factory.
  *
  * Note on the signature: the assignment skeleton shows {@code getQuestion()}
  * with no argument. We pass the question {@code type} so that ONE shared source

@@ -59,7 +59,7 @@ class MCQEvaluator implements QuestionEvaluator {
     }
 }
 
-/** Abstract-factory member for the MCQ family. Source is injected (PART D). */
+/** Abstract-factory member for the MCQ family. Uses the selected source. */
 class MCQFactory implements QuestionFactory {
     private final QuestionSource source;
 

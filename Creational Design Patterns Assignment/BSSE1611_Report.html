@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BSSE1611 - Creational Design Patterns Report</title>
+    <style>
+        :root {
+            --ink: #1d2733;
+            --muted: #5b6675;
+            --line: #cfd7e2;
+            --soft: #f5f7fa;
+            --accent: #0f766e;
+            --accent-dark: #134e4a;
+            --code-bg: #111827;
+            --code-ink: #e5e7eb;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+        }
+
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: #ffffff;
+            font-family: "Segoe UI", Arial, sans-serif;
+            line-height: 1.55;
+        }
+
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            padding: 20mm 18mm;
+            background: #ffffff;
+        }
+
+        .title-page {
+            min-height: 257mm;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 22mm 16mm;
+        }
+
+        .label {
+            color: #235f98;
+            font-weight: 700;
+            letter-spacing: 0.32em;
+            text-transform: uppercase;
+            font-size: 1rem;
+        }
+
+        h1, h2, h3 {
+            margin: 0;
+            line-height: 1.2;
+            color: var(--ink);
+        }
+
+        h1 {
+            color: #14304d;
+            font-size: 3rem;
+            margin-top: 22px;
+            max-width: 760px;
+            font-weight: 800;
+        }
+
+        .pattern-line {
+            margin-top: 22px;
+            color: #44506a;
+            font-size: 1.05rem;
+            white-space: nowrap;
+        }
+
+        h2 {
+            font-size: 1.45rem;
+            margin-top: 30px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        h3 {
+            font-size: 1.03rem;
+            margin-top: 20px;
+        }
+
+        p {
+            margin: 10px 0;
+        }
+
+        a {
+            color: var(--accent-dark);
+            overflow-wrap: anywhere;
+        }
+
+        .student-box {
+            margin-top: 48px;
+            width: min(470px, 100%);
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            font-size: 1.08rem;
+            background: #f4f7fb;
+            border: 1.5px solid #1f5d94;
+            border-radius: 10px;
+            padding: 24px 26px;
+        }
+
+        .student-box strong {
+            color: #1f4e7d;
+            font-weight: 800;
+        }
+
+        .student-row {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .meta {
+            margin-top: 46px;
+            color: #728096;
+            font-size: 0.95rem;
+            max-width: 620px;
+        }
+
+        .toc {
+            margin-top: 28px;
+            padding: 18px;
+            background: var(--soft);
+            border: 1px solid var(--line);
+        }
+
+        .toc ol {
+            margin: 0;
+            padding-left: 22px;
+        }
+
+        .toc li {
+            margin: 6px 0;
+        }
+
+        .section {
+            break-inside: avoid;
+        }
+
+        .note {
+            padding: 12px 14px;
+            border-left: 4px solid var(--accent);
+            background: var(--soft);
+            color: var(--ink);
+            margin: 14px 0;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+            align-items: stretch;
+        }
+
+        .card {
+            position: relative;
+            min-height: 230px;
+            border: 1px solid #cbd8e8;
+            border-radius: 8px;
+            padding: 20px 20px 18px;
+            background: linear-gradient(180deg, #fbfdff 0%, #f6f9fc 100%);
+            box-shadow: 0 8px 20px rgba(15, 35, 55, 0.06);
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: #0f766e;
+        }
+
+        .card::after {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: #ffffff;
+            background: #14304d;
+            font-weight: 800;
+            font-size: 0.85rem;
+        }
+
+        .card:nth-child(1)::after { content: "01"; }
+        .card:nth-child(2)::after { content: "02"; }
+        .card:nth-child(3)::after { content: "03"; }
+        .card:nth-child(4)::after { content: "04"; }
+
+        .card:nth-child(2)::before { background: #1f5d94; }
+        .card:nth-child(3)::before { background: #7c3aed; }
+        .card:nth-child(4)::before { background: #b45309; }
+
+        .grid .card:nth-child(3):last-child {
+            grid-column: 1 / -1;
+            min-height: 165px;
+        }
+
+        .card h3 {
+            margin-top: 0;
+            padding-right: 46px;
+            color: #123f3c;
+            font-size: 1.08rem;
+        }
+
+        .card p {
+            margin-top: 12px;
+            color: #263445;
+            font-size: 0.98rem;
+            line-height: 1.62;
+        }
+
+        .card code {
+            color: #102a43;
+            background: #e8eef6;
+            border: 1px solid #d6e0ec;
+            border-radius: 4px;
+            padding: 1px 5px;
+            font-size: 0.92em;
+        }
+
+        ul {
+            margin: 8px 0 0;
+            padding-left: 20px;
+        }
+
+        li {
+            margin: 6px 0;
+        }
+
+        pre {
+            margin: 12px 0 18px;
+            padding: 14px;
+            background: var(--code-bg);
+            color: var(--code-ink);
+            border-radius: 4px;
+            overflow: auto;
+            white-space: pre-wrap;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 0.82rem;
+            line-height: 1.45;
+        }
+
+        code {
+            font-family: Consolas, "Courier New", monospace;
+        }
+
+        .uml-wrap {
+            margin-top: 16px;
+            border: 1px solid var(--line);
+            background: #ffffff;
+            padding: 12px;
+            break-inside: avoid;
+        }
+
+        .uml {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .caption {
+            color: var(--muted);
+            font-size: 0.86rem;
+            margin-top: 8px;
+        }
+
+        .repo {
+            border: 1px solid var(--line);
+            background: var(--soft);
+            padding: 14px;
+            margin-top: 10px;
+        }
+
+        @page {
+            size: A4;
+            margin: 12mm;
+        }
+
+        @media print {
+            body {
+                background: #ffffff;
+            }
+
+            .page {
+                width: auto;
+                min-height: auto;
+                margin: 0;
+                padding: 0;
+            }
+
+            .title-page {
+                min-height: 270mm;
+                break-after: page;
+            }
+
+            h2 {
+                break-after: avoid;
+            }
+
+            pre, .card, .uml-wrap {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+<main class="page">
+    <section class="title-page">
+        <div class="label">Creational Design Patterns Assignment</div>
+        <h1>Online Examination Subsystem Using Creational Design Patterns</h1>
+        <p class="pattern-line">Factory Method | Abstract Factory | Builder</p>
+
+        <div class="student-box">
+            <div class="student-row"><strong>Name:</strong> <span>Md. Asim Alam Chowdhury</span></div>
+            <div class="student-row"><strong>Roll:</strong> <span>BSSE1611</span></div>
+            <div class="student-row"><strong>Course Topic:</strong> <span>Design Patterns</span></div>
+            <div class="student-row"><strong>Project:</strong> <span>Creational Design Patterns Assignment</span></div>
+        </div>
+
+        <div class="meta">
+            <p>This report explains the design and implementation of a Java based online examination subsystem.</p>
+            <p>Repository: <a href="https://github.com/asim-alam/Design-pattern/tree/main/Creational%20Design%20Patterns%20Assignment">GitHub project folder</a></p>
+        </div>
+    </section>
+
+    <section class="toc">
+        <strong>Report Sections</strong>
+        <ol>
+            <li>Problem Overview</li>
+            <li>Design Pattern Explanation</li>
+            <li>UML Class Diagram</li>
+            <li>Important Code Snippets</li>
+            <li>Console Output</li>
+            <li>GitHub Repository and AI Prompt History</li>
+            <li>Learning Reflection</li>
+        </ol>
+    </section>
+
+    <section class="section">
+        <h2>1. Problem Overview</h2>
+        <p>
+            The assignment problem is to design a small online examination subsystem where different exam formats and
+            question types can be created without tightly coupling the main program to every concrete class. The system
+            supports exam formats such as practice quiz, midterm exam, and final exam. It also supports several question
+            types: MCQ, True/False, Essay, and Programming.
+        </p>
+        <p>
+            The main challenge is not only to create objects, but to create them in a clean way. If the main program had
+            many direct constructor calls such as <code>new MidtermExam()</code>, <code>new MCQQuestion()</code>, and
+            <code>new EssayEvaluator()</code>, then every future change would force edits in the central workflow. This
+            design avoids that by moving object creation into factories and by using a builder for exam settings.
+        </p>
+        <div class="note">
+            In simple words, the system works like a flexible exam generator. The main workflow chooses an exam type,
+            chooses where questions come from, creates compatible question components, configures exam rules, and finally
+            prints a dashboard showing the created exam.
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>2. Design Pattern Explanation</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Factory Method</h3>
+                <p>
+                    Factory Method is used to create the exam format. The main program asks an <code>ExamFactory</code>
+                    to provision an exam. The creator method owns the creation step and delegates the exact object
+                    construction to <code>createExam()</code>. In this project, <code>MidtermExamFactory</code>
+                    returns a <code>MidtermExam</code>. If a new exam type is needed, a new factory can be added
+                    without changing the base factory.
+                </p>
+            </div>
+            <div class="card">
+                <h3>Abstract Factory</h3>
+                <p>
+                    Abstract Factory is used for question families. A question type is not only data. It also needs a
+                    renderer and an evaluator. For example, an MCQ question should be displayed with options and graded
+                    by checking the selected option. An essay should be displayed with a word requirement and graded
+                    using keywords. The factory keeps these related objects together.
+                </p>
+            </div>
+            <div class="card">
+                <h3>Builder</h3>
+                <p>
+                    Builder is used for exam configuration. Instead of passing many values and booleans into a long
+                    constructor, the code reads naturally: set title, set duration, enable negative marking, enable
+                    auto-submit, then build. This makes the configuration easy to understand and harder to misuse.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>3. UML Class Diagram</h2>
+        <p>
+            The diagram below summarizes the important classes and interfaces. It focuses on the design-pattern
+            structure rather than every small field, so the relationship between the three creational patterns and
+            the supporting question-source classes is clear.
+        </p>
+
+        <div class="uml-wrap">
+            <svg class="uml" viewBox="0 0 1100 760" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="UML class diagram">
+                <defs>
+                    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+                        <path d="M0,0 L10,4 L0,8 Z" fill="#334155"/>
+                    </marker>
+                    <marker id="inherit" markerWidth="13" markerHeight="10" refX="12" refY="5" orient="auto">
+                        <path d="M0,0 L12,5 L0,10 Z" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+                    </marker>
+                    <style>
+                        .box { fill: #ffffff; stroke: #334155; stroke-width: 1.4; }
+                        .head { fill: #ecfeff; stroke: #334155; stroke-width: 1.4; }
+                        .title { font: 700 15px Segoe UI, Arial, sans-serif; fill: #0f172a; }
+                        .txt { font: 13px Segoe UI, Arial, sans-serif; fill: #334155; }
+                        .small { font: 12px Segoe UI, Arial, sans-serif; fill: #475569; }
+                        .pkg { fill: none; stroke: #94a3b8; stroke-width: 1.2; stroke-dasharray: 7 5; }
+                        .line { stroke: #334155; stroke-width: 1.5; fill: none; }
+                        .dash { stroke: #334155; stroke-width: 1.5; stroke-dasharray: 6 5; fill: none; }
+                    </style>
+                </defs>
+
+                <rect class="pkg" x="20" y="20" width="510" height="220"/>
+                <text class="title" x="36" y="45">A. Factory Method - Exam Provisioning</text>
+
+                <rect class="box" x="50" y="70" width="170" height="82"/>
+                <rect class="head" x="50" y="70" width="170" height="34"/>
+                <text class="small" x="94" y="86">&lt;&lt;interface&gt;&gt;</text>
+                <text class="title" x="101" y="101">Exam</text>
+                <text class="txt" x="62" y="126">+ getType()</text>
+                <text class="txt" x="62" y="144">+ displayInfo()</text>
+
+                <rect class="box" x="300" y="70" width="190" height="88"/>
+                <rect class="head" x="300" y="70" width="190" height="34"/>
+                <text class="small" x="359" y="86">&lt;&lt;abstract&gt;&gt;</text>
+                <text class="title" x="344" y="101">ExamFactory</text>
+                <text class="txt" x="314" y="128">+ provisionExam()</text>
+                <text class="txt" x="314" y="146"># createExam()</text>
+
+                <rect class="box" x="50" y="168" width="170" height="44"/>
+                <text class="title" x="85" y="195">MidtermExam</text>
+                <rect class="box" x="300" y="168" width="190" height="44"/>
+                <text class="title" x="327" y="195">MidtermExamFactory</text>
+
+                <path class="dash" d="M135 168 L135 152" marker-end="url(#inherit)"/>
+                <path class="line" d="M395 168 L395 158" marker-end="url(#inherit)"/>
+                <path class="dash" d="M300 190 L220 190" marker-end="url(#arrow)"/>
+                <text class="small" x="230" y="181">creates</text>
+
+                <rect class="pkg" x="570" y="20" width="510" height="430"/>
+                <text class="title" x="586" y="45">B. Abstract Factory - Question Families</text>
+
+                <rect class="box" x="600" y="70" width="145" height="100"/>
+                <rect class="head" x="600" y="70" width="145" height="34"/>
+                <text class="small" x="634" y="86">&lt;&lt;interface&gt;&gt;</text>
+                <text class="title" x="638" y="101">Question</text>
+                <text class="txt" x="612" y="128">+ getType()</text>
+                <text class="txt" x="612" y="146">+ getText()</text>
+                <text class="txt" x="612" y="164">+ getPoints()</text>
+
+                <rect class="box" x="785" y="70" width="145" height="82"/>
+                <rect class="head" x="785" y="70" width="145" height="34"/>
+                <text class="small" x="819" y="86">&lt;&lt;interface&gt;&gt;</text>
+                <text class="title" x="803" y="101">QuestionRenderer</text>
+                <text class="txt" x="797" y="132">+ render(q)</text>
+
+                <rect class="box" x="600" y="190" width="145" height="44"/>
+                <text class="title" x="629" y="217">MCQQuestion</text>
+                <rect class="box" x="785" y="190" width="145" height="44"/>
+                <text class="title" x="819" y="217">MCQRenderer</text>
+
+                <rect class="box" x="930" y="70" width="145" height="82"/>
+                <rect class="head" x="930" y="70" width="145" height="34"/>
+                <text class="small" x="964" y="86">&lt;&lt;interface&gt;&gt;</text>
+                <text class="title" x="938" y="101">QuestionEvaluator</text>
+                <text class="txt" x="940" y="132">+ evaluate(q, answer)</text>
+
+                <rect class="box" x="945" y="190" width="120" height="44"/>
+                <text class="title" x="955" y="217">MCQEvaluator</text>
+
+                <rect class="box" x="690" y="285" width="250" height="82"/>
+                <rect class="head" x="690" y="285" width="250" height="34"/>
+                <text class="small" x="777" y="301">&lt;&lt;interface&gt;&gt;</text>
+                <text class="title" x="763" y="316">QuestionFactory</text>
+                <text class="txt" x="704" y="344">+ createQuestion()</text>
+                <text class="txt" x="825" y="344">+ createRenderer()</text>
+                <text class="txt" x="704" y="362">+ createEvaluator()</text>
+
+                <rect class="box" x="965" y="294" width="95" height="44"/>
+                <text class="title" x="979" y="321">MCQFactory</text>
+                <rect class="box" x="595" y="400" width="118" height="34"/>
+                <text class="title" x="603" y="422" style="font-size: 13px;">TrueFalseFactory</text>
+                <rect class="box" x="728" y="400" width="100" height="34"/>
+                <text class="title" x="740" y="422" style="font-size: 13px;">EssayFactory</text>
+                <rect class="box" x="845" y="400" width="140" height="34"/>
+                <text class="title" x="854" y="422" style="font-size: 13px;">ProgrammingFactory</text>
+
+                <path class="dash" d="M672 190 L672 170" marker-end="url(#inherit)"/>
+                <path class="dash" d="M858 190 L858 152" marker-end="url(#inherit)"/>
+                <path class="dash" d="M1004 190 L1004 152" marker-end="url(#inherit)"/>
+                <path class="dash" d="M965 316 L940 316" marker-end="url(#inherit)"/>
+                <path class="dash" d="M982 294 L940 258 L672 258 L672 235" marker-end="url(#arrow)"/>
+                <path class="dash" d="M1012 294 L1012 272 L858 272 L858 235" marker-end="url(#arrow)"/>
+                <path class="dash" d="M1042 294 L1042 235" marker-end="url(#arrow)"/>
+                <path class="dash" d="M654 400 L654 380 L740 380 L740 367" marker-end="url(#inherit)"/>
+                <path class="dash" d="M778 400 L778 367" marker-end="url(#inherit)"/>
+                <path class="dash" d="M915 400 L915 380 L890 380 L890 367" marker-end="url(#inherit)"/>
+
+                <rect class="pkg" x="20" y="275" width="510" height="220"/>
+                <text class="title" x="36" y="300">C. Builder - Exam Configuration</text>
+
+                <rect class="box" x="50" y="330" width="210" height="132"/>
+                <rect class="head" x="50" y="330" width="210" height="26"/>
+                <text class="title" x="102" y="348">ExamBuilder</text>
+                <text class="txt" x="62" y="378">+ setTitle()</text>
+                <text class="txt" x="62" y="396">+ setDuration()</text>
+                <text class="txt" x="62" y="414">+ enableNegativeMarking()</text>
+                <text class="txt" x="62" y="432">+ enableAutoSubmit()</text>
+                <text class="txt" x="62" y="450">+ build()</text>
+
+                <rect class="box" x="310" y="330" width="185" height="132"/>
+                <rect class="head" x="310" y="330" width="185" height="26"/>
+                <text class="title" x="337" y="348">ExamConfiguration</text>
+                <text class="txt" x="322" y="378">- title</text>
+                <text class="txt" x="322" y="396">- duration</text>
+                <text class="txt" x="322" y="414">- passingScore</text>
+                <text class="txt" x="322" y="432">- rule flags</text>
+                <text class="txt" x="322" y="450">+ getters()</text>
+
+                <path class="dash" d="M260 362 L310 362" marker-end="url(#arrow)"/>
+                <text class="small" x="266" y="354">builds</text>
+
+                <rect class="pkg" x="20" y="530" width="540" height="190"/>
+                <text class="title" x="36" y="555">Support: Question Source Selection</text>
+
+                <rect class="box" x="50" y="585" width="160" height="82"/>
+                <rect class="head" x="50" y="585" width="160" height="34"/>
+                <text class="small" x="92" y="601">&lt;&lt;interface&gt;&gt;</text>
+                <text class="title" x="86" y="616">QuestionSource</text>
+                <text class="txt" x="62" y="644">+ getQuestion(type)</text>
+                <text class="txt" x="62" y="662">+ getName()</text>
+
+                <rect class="box" x="245" y="585" width="178" height="44"/>
+                <text class="title" x="259" y="612">BankQuestionSource</text>
+                <rect class="box" x="245" y="660" width="178" height="44"/>
+                <text class="title" x="260" y="687">FakerQuestionSource</text>
+                <rect class="box" x="455" y="585" width="95" height="44"/>
+                <text class="title" x="463" y="612" style="font-size: 13px;">QuestionBank</text>
+
+                <path class="dash" d="M245 607 L210 626" marker-end="url(#inherit)"/>
+                <path class="dash" d="M245 682 L210 650" marker-end="url(#inherit)"/>
+                <path class="line" d="M423 607 L455 607" marker-end="url(#arrow)"/>
+
+                <rect class="box" x="725" y="500" width="145" height="72"/>
+                <rect class="head" x="725" y="500" width="145" height="26"/>
+                <text class="title" x="779" y="518">Main</text>
+                <text class="txt" x="737" y="548">+ main(args)</text>
+                <text class="txt" x="737" y="566">+ demo()</text>
+
+                <path class="dash" d="M725 520 C580 485 470 455 260 430" marker-end="url(#arrow)"/>
+                <path class="dash" d="M870 536 L1090 536 L1090 344 L940 344" marker-end="url(#arrow)"/>
+                <path class="dash" d="M725 550 C520 545 330 555 210 620" marker-end="url(#arrow)"/>
+                <path class="dash" d="M790 500 C650 320 520 190 490 106" marker-end="url(#arrow)"/>
+                <path class="dash" d="M965 338 C875 400 640 455 423 607" marker-end="url(#arrow)"/>
+                <text class="small" x="867" y="392">uses source</text>
+            </svg>
+            <p class="caption">Figure: Simplified UML diagram for the implemented online examination subsystem.</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>4. Important Code Snippets</h2>
+
+        <h3>Factory Method: ExamFactory and MidtermExamFactory</h3>
+        <pre><code>public abstract class ExamFactory {
+    public Exam provisionExam() {
+        return createExam();
+    }
+
+    protected abstract Exam createExam();
+}
+
+class MidtermExamFactory extends ExamFactory {
+    @Override
+    protected Exam createExam() {
+        return new MidtermExam();
+    }
+}</code></pre>
+
+        <h3>Abstract Factory: QuestionFactory Interface</h3>
+        <pre><code>public interface QuestionFactory {
+    Question createQuestion();
+    QuestionRenderer createRenderer();
+    QuestionEvaluator createEvaluator();
+}</code></pre>
+
+        <h3>Concrete Question Family: MCQFactory</h3>
+        <pre><code>class MCQFactory implements QuestionFactory {
+    private final QuestionSource source;
+
+    public MCQFactory(QuestionSource source) {
+        this.source = source;
+    }
+
+    @Override
+    public Question createQuestion() {
+        return source.getQuestion("MCQ");
+    }
+
+    @Override
+    public QuestionRenderer createRenderer() {
+        return new MCQRenderer();
+    }
+
+    @Override
+    public QuestionEvaluator createEvaluator() {
+        return new MCQEvaluator();
+    }
+}</code></pre>
+
+        <h3>Builder: Fluent Exam Configuration</h3>
+        <pre><code>ExamConfiguration config = new ExamBuilder()
+        .setTitle("OOP Midterm Exam")
+        .setDuration(60)
+        .setPassingScore(50)
+        .enableNegativeMarking()
+        .enableQuestionShuffle()
+        .disableCalculator()
+        .enableAutoSubmit()
+        .build();</code></pre>
+
+        <h3>Source Strategy: BankQuestionSource</h3>
+        <pre><code>public class BankQuestionSource implements QuestionSource {
+    private final QuestionBank bank = new QuestionBank();
+    private final Map&lt;String, Integer&gt; cursor = new HashMap&lt;&gt;();
+
+    @Override
+    public Question getQuestion(String type) {
+        List&lt;Question&gt; pool = bank.getByType(type);
+        if (pool.isEmpty()) {
+            throw new IllegalArgumentException("No bank questions for type: " + type);
+        }
+        int i = cursor.getOrDefault(type, 0);
+        cursor.put(type, i + 1);
+        return pool.get(i % pool.size());
+    }
+
+    @Override
+    public String getName() {
+        return "Question Bank Mode";
+    }
+}</code></pre>
+    </section>
+
+    <section class="section">
+        <h2>5. Console Output</h2>
+        <p>
+            The following output was captured by running <code>java Main</code> inside the assignment folder.
+        </p>
+        <pre><code>---------------------- LIVE DEMO ----------------------
+[MCQ] Which keyword is used to inherit a class in Java?
+   A) implements
+   B) extends
+   C) inherits
+   D) super
+   Student answered: B  -&gt;  scored 2/2 marks
+[Essay] Explain the Open/Closed Principle with an example.
+   (write at least 40 words)
+   Student answered: "It is open for extension but closed for modification."
+   -&gt;  scored 10/10 marks
+
+=====================================================================
+                 EXAM CREATED SUCCESSFULLY
+=====================================================================
+
+Type:          Midterm Exam
+Title:         OOP Midterm Exam
+Duration:      60 minutes
+Passing Score: 50 Marks
+
+Configuration Profiles:
+[x] Negative Marking Enabled
+[x] Question Shuffle Activated
+[ ] Embedded Calculator Allowed
+[x] Auto-Submit On Timeout
+
+Question Sourcing Strategy: Question Bank Mode
+
+Compiled Structural Components:
+  - [Type: MCQ] Points: 2  Difficulty: Medium
+  - [Type: MCQ] Points: 2  Difficulty: Easy
+  - [Type: Essay] Points: 10  Difficulty: Hard
+  - [Type: Programming] Points: 20  Difficulty: Hard
+  - [Type: True/False] Points: 1  Difficulty: Easy
+=====================================================================</code></pre>
+    </section>
+
+    <section class="section">
+        <h2>6. GitHub Repository and AI Prompt History</h2>
+        <div class="repo">
+            <strong>GitHub Repository Link</strong>
+            <p>
+                <a href="https://github.com/asim-alam/Design-pattern/tree/main/Creational%20Design%20Patterns%20Assignment">
+                    https://github.com/asim-alam/Design-pattern/tree/main/Creational%20Design%20Patterns%20Assignment
+                </a>
+            </p>
+        </div>
+
+        <div class="repo">
+            <strong>AI Prompt History / Chat Link</strong>
+            <p>
+                ChatGPT share link:
+                <a href="https://chatgpt.com/share/6a3ffc82-6c20-83ee-bd44-b6ea74ae5ff6">
+                    https://chatgpt.com/share/6a3ffc82-6c20-83ee-bd44-b6ea74ae5ff6
+                </a>
+            </p>
+            <p>
+                Summary of AI assistance: I used ChatGPT/Codex to help organize the final report content, explain the
+                patterns in simple language, select important snippets from the implementation, and prepare a printable
+                report structure.
+            </p>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>7. Learning Reflection</h2>
+        <p>
+            Through this assignment I learned that design patterns are most useful when they solve a real structure
+            problem, not when they are added only for decoration. In this project, Factory Method made exam creation
+            independent from the main program. Abstract Factory helped me keep question data, rendering, and evaluation
+            in one compatible family. Builder made the exam configuration readable and avoided a confusing constructor
+            with many parameters.
+        </p>
+        <p>
+            I also understood the Open/Closed Principle more practically. The system can be extended by adding a new
+            exam type, a new question family, or a new question source without rewriting the main workflow. This made the
+            code easier to reason about because each class has a focused responsibility.
+        </p>
+        <p>
+            The most important lesson for me is that clean object creation improves the whole program. When creation is
+            separated from usage, the main code becomes more like a readable story: choose the exam, choose the source,
+            build the configuration, create the questions, and show the result.
+        </p>
+
+    </section>
+</main>
+</body>
+</html>

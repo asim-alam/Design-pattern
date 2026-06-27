@@ -19,7 +19,7 @@ public class PracticeQuiz implements Exam {
 class PracticeQuizFactory extends ExamFactory {
 
     @Override
-    public Exam createExam() {
+    protected Exam createExam() {
         return new PracticeQuiz();
     }
 }

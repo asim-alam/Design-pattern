@@ -16,7 +16,7 @@ public class MidtermExam implements Exam {
 class MidtermExamFactory extends ExamFactory {
 
     @Override
-    public Exam createExam() {
+    protected Exam createExam() {
         return new MidtermExam();
     }
 }
